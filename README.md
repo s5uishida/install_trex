@@ -54,7 +54,7 @@ The built simulation environment is as follows.
 
 The TRex used is as follows.
 - TRex v3.08 (2025.11.05) - https://github.com/cisco-system-traffic-generator/trex-core
-- Scapy v2.6.1 (2024.11.05) - https://github.com/secdev/scapy
+- Scapy v2.8.0 (2026.11.12) - https://github.com/secdev/scapy
 
 Each VMs are as follows.  
 | VM | SW & Role | IP address | OS | CPU<br>(Min) | Mem<br>(Min) | HDD<br>(Min) |
@@ -108,8 +108,8 @@ First, download the pre-built TRex v3.08 binaries and extract it to `/opt/trex` 
 ```
 Then, for using the PDU Session container in the GTP-U packet header, replace `gtp.py` and `gtp_v2.py` of Scapy v2.4.3 included in TRex v3.08 with those of Scapy v2.6.1.
 ```
-# wget https://raw.githubusercontent.com/secdev/scapy/refs/tags/v2.6.1/scapy/contrib/gtp.py -O /opt/trex/external_libs/scapy-2.4.3/scapy/contrib/gtp.py
-# wget https://raw.githubusercontent.com/secdev/scapy/refs/tags/v2.6.1/scapy/contrib/gtp_v2.py -O /opt/trex/external_libs/scapy-2.4.3/scapy/contrib/gtp_v2.py
+# wget https://raw.githubusercontent.com/secdev/scapy/refs/heads/master/scapy/contrib/gtp.py -O /opt/trex/external_libs/scapy-2.4.3/scapy/contrib/gtp.py
+# wget https://raw.githubusercontent.com/secdev/scapy/refs/heads/master/scapy/contrib/gtp_v2.py -O /opt/trex/external_libs/scapy-2.4.3/scapy/contrib/gtp_v2.py
 ```
 
 <a id="setup"></a>
@@ -744,6 +744,7 @@ I would like to thank the excellent developers and all the contributors of TRex.
 
 ## Changelog (summary)
 
+- [2026.12.28] Updated `gtp.py` and `gtp_v2.py` in TRex Scapy.
 - [2025.11.29] Updated TRex from v3.06 to v3.08 and the OS from Ubuntu 22.04 to 24.04.
 - [2025.06.09] Added the latency measurement.
 - [2025.01.31] Changed the installation method to update `gtp.py` and `gtp_v2.py` for using the PDU Session container with the pre-built TRex v3.06 binaries.

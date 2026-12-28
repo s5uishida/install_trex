@@ -190,6 +190,7 @@ Create `gtp_1pkt_simple.py` for UpLink load profile in `/opt/trex/stl` directory
 | UE_IP_V4 | "10.45.0.2" |
 | DN_IP_V4 | "192.168.16.152" |
 | UL_TEID | 0x00000001 |
+| MSG_SIZE | 1400 |
 
 `/opt/trex/stl/gtp_1pkt_simple.py`
 ```py
@@ -202,6 +203,7 @@ N3_IP_V4 = "192.168.13.151"
 UE_IP_V4 = "10.45.0.2"
 DN_IP_V4 = "192.168.16.152"
 UL_TEID = 0x00000001
+MSG_SIZE = 1400
 
 class STLS1(object):
 
@@ -215,7 +217,7 @@ class STLS1(object):
                                 GTPPDUSessionContainer(type=1,QFI=1)/
                                 IP(src=UE_IP_V4,dst=DN_IP_V4,version=4)/
                                 UDP(dport=1234,sport=1234)/
-                                (1400*'x')
+                                (MSG_SIZE*'x')
                     ),
              mode = STLTXCont())
 
@@ -240,6 +242,7 @@ Create `udp_1pkt_simple.py` for DownLink load profile in `/opt/trex/stl` directo
 | --- | --- |
 | UE_IP_V4 | "10.45.0.2" |
 | DN_IP_V4 | "192.168.16.152" |
+| MSG_SIZE | 1400 |
 
 `/opt/trex/stl/udp_1pkt_simple.py`
 ```py
@@ -248,6 +251,7 @@ import argparse
 
 UE_IP_V4 = "10.45.0.2"
 DN_IP_V4 = "192.168.16.152"
+MSG_SIZE = 1400
 
 class STLS1(object):
 
@@ -257,7 +261,7 @@ class STLS1(object):
                     STLPktBuilder(
                         pkt = Ether()/IP(src=DN_IP_V4,dst=UE_IP_V4,version=4)/
                                 UDP(dport=1234,sport=1234)/
-                                (1400*'x')
+                                (MSG_SIZE*'x')
                     ),
              mode = STLTXCont())
 
@@ -298,6 +302,7 @@ Create `gtp_latency_1pkt_simple.py` for UpLink latency profile in `/opt/trex/stl
 | UE_IP_V4 | "10.45.0.2" |
 | DN_IP_V4 | "192.168.16.152" |
 | UL_TEID | 0x00000001 |
+| MSG_SIZE | 1400 |
 
 `/opt/trex/stl/gtp_latency_1pkt_simple.py`
 ```py
@@ -310,6 +315,7 @@ N3_IP_V4 = "192.168.13.151"
 UE_IP_V4 = "10.45.0.2"
 DN_IP_V4 = "192.168.16.152"
 UL_TEID = 0x00000001
+MSG_SIZE = 1400
 
 class STLS1(object):
 
@@ -323,7 +329,7 @@ class STLS1(object):
                                 GTPPDUSessionContainer(type=1,QFI=1)/
                                 IP(src=UE_IP_V4,dst=DN_IP_V4,version=4)/
                                 UDP(dport=1234,sport=1234)/
-                                (1400*'x')
+                                (MSG_SIZE*'x')
                     ),
              flow_stats = STLFlowLatencyStats(pg_id=0),
              mode = STLTXCont(pps=1))
@@ -349,6 +355,7 @@ Create `udp_latency_1pkt_simple.py` for DownLink latency profile in `/opt/trex/s
 | --- | --- |
 | UE_IP_V4 | "10.45.0.2" |
 | DN_IP_V4 | "192.168.16.152" |
+| MSG_SIZE | 1400 |
 
 `/opt/trex/stl/udp_latency_1pkt_simple.py`
 ```py
@@ -357,6 +364,7 @@ import argparse
 
 UE_IP_V4 = "10.45.0.2"
 DN_IP_V4 = "192.168.16.152"
+MSG_SIZE = 1400
 
 class STLS1(object):
 
@@ -366,7 +374,7 @@ class STLS1(object):
                     STLPktBuilder(
                         pkt = Ether()/IP(src=DN_IP_V4,dst=UE_IP_V4,version=4)/
                                 UDP(dport=1234,sport=1234,chksum=0)/
-                                (1400*'x')
+                                (MSG_SIZE*'x')
                     ),
              flow_stats = STLFlowLatencyStats(pg_id=1),
              mode = STLTXCont(pps=1))

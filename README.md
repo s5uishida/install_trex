@@ -96,8 +96,8 @@ UE IP address and TEID are as follows.
 Please refer to the following for installing TRex.
 - TRex v3.08 (2025.11.05) - https://github.com/cisco-system-traffic-generator/trex-core/wiki
 
-This section explains how to install TRex v3.08 to `/opt/trex` directory.
-This time, for using the PDU Session container in the GTP-U packet header, I will replace `gtp.py` and `gtp_v2.py` of Scapy v2.4.3 included in TRex v3.08 with those of Scapy v2.6.1.
+This section explains how to install TRex v3.08 into `/opt/trex` directory.
+This time, for using the PDU Session container in the GTP-U packet header, I will replace `gtp.py` and `gtp_v2.py` from Scapy v2.4.3 (included in TRex v3.08) with those from Scapy v2.6.1 or later.
 
 First, download the pre-built TRex v3.08 binaries and extract it to `/opt/trex` directory.
 ```
@@ -106,7 +106,7 @@ First, download the pre-built TRex v3.08 binaries and extract it to `/opt/trex` 
 # tar xfvz v3.08.tar.gz 
 # mv v3.08 trex
 ```
-Then, for using the PDU Session container in the GTP-U packet header, replace `gtp.py` and `gtp_v2.py` of Scapy v2.4.3 included in TRex v3.08 with those of Scapy v2.6.1.
+Then, for using the PDU Session container in the GTP-U packet header, replace `gtp.py` and `gtp_v2.py` from Scapy v2.4.3 (included in TRex v3.08) with those from Scapy v2.6.1 or later.
 ```
 # wget https://raw.githubusercontent.com/secdev/scapy/refs/heads/master/scapy/contrib/gtp.py -O /opt/trex/external_libs/scapy-2.4.3/scapy/contrib/gtp.py
 # wget https://raw.githubusercontent.com/secdev/scapy/refs/heads/master/scapy/contrib/gtp_v2.py -O /opt/trex/external_libs/scapy-2.4.3/scapy/contrib/gtp_v2.py
